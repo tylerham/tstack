@@ -6,8 +6,8 @@ description: Use when the user says "sol loop".
 # sol-loop
 
 This is a workflow for making your code changes more correct before (or
-sometimes after) filing a pull request. tl;dr - use OpenAI's GPT Sol to review
-your code in a loop.
+sometimes after) filing a pull request or merge request. tl;dr - use OpenAI's
+GPT Sol to review your code in a loop.
 
 Make the most minimal possible changes to appease the Sol reviewers. Be careful
 of scope creep and don't be scared to push back.
@@ -32,9 +32,11 @@ Otherwise stop and ask.
 
 Find the base after `git fetch origin`:
 
-- PR: `gh pr view <n> --json baseRefName,headRefOid`. Check out the branch
-  only if clean. Confirm `HEAD` is the PR head, or ahead only by this
-  change. Base: `git merge-base HEAD origin/<baseRefName>`.
+- GitHub PR: `gh pr view <n> --json baseRefName,headRefOid`.
+- GitLab MR: `glab mr view <n> --output json --jq '{target_branch, sha}'`.
+- For a PR/MR, check out the branch only if clean. Confirm `HEAD` is the
+  PR/MR head, or ahead only by this change. Base:
+  `git merge-base HEAD origin/<base>`.
 - Local: `git merge-base HEAD origin/<default-branch>`. No remote: a base
   the user names, or `HEAD` for uncommitted changes only.
 
@@ -64,7 +66,7 @@ approval. On failure, cancel, verify stop, restart with the ledger.
 Round 1 brief (T3 children get no history):
 
 ```
-Review only. Do not edit, commit, push, comment on PRs, or start subagents.
+Review only. Do not edit, commit, push, comment on PRs/MRs, or start subagents.
 Repo: <abs path> Base: <sha> Intent: <intent> Out of scope: <scope> Checks: <results>
 See: git diff <base> [-- <paths>]; git status --short (read untracked).
 Read surrounding code. Find bugs, broken callers, mismatch with intent.
@@ -114,8 +116,8 @@ or budget ends. Show both sides in 2-3 lines each. The user decides.
 Budget end is not approval.
 
 Do not push during the loop. Push after agreement only if the user asked
-to push, ship, or update the PR. If you push to a PR, add above the model
-blurb:
+to push, ship, or update the PR/MR. If you push to a PR/MR, add above the
+model blurb:
 
 `Reviewed with sol-loop: <N> rounds with <model>. Sol verdict: approved`.
 

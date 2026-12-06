@@ -5,20 +5,24 @@ in Claude Code and Codex. Some use [T3 Code](https://github.com/pingdotgg/t3code
 features when they are available and fall back to native tools when they are
 not.
 
+This fork of [t3dotgg/tstack](https://github.com/t3dotgg/tstack) adds GitLab
+(`glab`, Merge Requests / MRs) support alongside GitHub (`gh`, Pull Requests /
+PRs) and updates the default `council` models.
+
 ## Skills
 
 | Skill | Say | What it does |
 |---|---|---|
-| `full-send` | "full send" | Takes a change to a merged PR with nobody watching: proves it, reviews it, files it, babysits it, merges it. |
-| `full-stop` | "full stop" | Same as `full-send`, but stops when the PR is ready for you to merge. |
+| `full-send` | "full send" | Takes a change to a merged PR/MR with nobody watching: proves it, reviews it, files it, babysits it, merges it. |
+| `full-stop` | "full stop" | Same as `full-send`, but stops when the PR/MR is ready for you to merge. |
 | `council` | "council" | Gets review from three models from different providers, and loops until they agree. |
 | `sol-loop` | "sol loop" | Reviews a change with GPT Sol in a loop until both agents agree. |
-| `file-pr` | "file a PR" | Files a short PR that leads with the problem, not an inventory of changes. |
-| `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
-| `babysit-pr` | "babysit" | Watches a PR through CI and review bots, and fixes the real findings. |
-| `modernize` | "modernize" | Rebases an old PR and decides if it should still exist. |
+| `file-pr` | "file a PR" / "file an MR" | Files a short PR/MR that leads with the problem, not an inventory of changes. |
+| `takeover` | "take over" | Finishes someone else's PR/MR, branch, or agent thread, and keeps their credit. |
+| `babysit-pr` | "babysit" | Watches a PR/MR through CI and review bots, and fixes the real findings. |
+| `modernize` | "modernize" | Rebases an old PR/MR and decides if it should still exist. |
 | `catch-up` | "catch up" | Gets you back into an old thread: drops and cleans up obsolete work, or modernizes it and summarizes where it stands. |
-| `leaving-pr-comments` | (automatic) | Formats comments that an agent posts on your behalf. |
+| `leaving-pr-comments` | (automatic) | Formats comments that an agent posts on your behalf on GitHub or GitLab. |
 
 Some skills call others. Install the ones they need too:
 
@@ -29,16 +33,25 @@ Some skills call others. Install the ones they need too:
 
 ## Install
 
+Clone the repo and symlink the skills into `~/.agents/skills/` as a shared
+source of truth (and into `~/.claude/skills/` and `~/.codex/skills/`):
+
 ```bash
-git clone https://github.com/t3dotgg/tstack
-cp -R tstack/skills/* ~/.claude/skills/   # Claude Code
-cp -R tstack/skills/* ~/.codex/skills/    # Codex
+git clone https://github.com/tylerham/tstack
+mkdir -p ~/.agents/skills ~/.claude/skills ~/.codex/skills
+
+for skill in "$PWD"/tstack/skills/*; do
+  name="$(basename "$skill")"
+  ln -sfn "$skill" ~/.agents/skills/"$name"
+  ln -sfn ~/.agents/skills/"$name" ~/.claude/skills/"$name"
+  ln -sfn ~/.agents/skills/"$name" ~/.codex/skills/"$name"
+done
 ```
 
 ## Requirements
 
-- An authenticated [GitHub CLI](https://cli.github.com) (`gh`).
-- `python3` for `babysit-pr`'s `pr-wait` script.
+- An authenticated [GitHub CLI](https://cli.github.com) (`gh`) and/or [GitLab CLI](https://gitlab.com/gitlab-org/cli) (`glab`).
+- `python3` for `babysit-pr`'s `pr-wait` script (supports both GitHub PRs and GitLab MRs).
 - `council` and `sol-loop` need subagents on other providers' models. T3 Code
   does this with `delegate_task`. Otherwise you need a harness that can run
   those models.
