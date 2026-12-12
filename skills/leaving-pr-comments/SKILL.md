@@ -5,25 +5,6 @@ description: Use whenever leaving comments on GitHub or GitLab (PRs, MRs, or iss
 
 # Leaving PR / MR Comments
 
-Prefix every agent-authored comment left on the user's behalf with this note
-callout (renders natively in both GitHub and GitLab Markdown):
-
-```md
-> [!NOTE]
-> 🤖 **<model> responding on behalf of <user>**
-
-Actual comment starts here.
-```
-
-Use the human-readable name of the model that wrote the comment, as reported by
-the harness, runtime info, or model catalog, and the user's name or
-GitHub/GitLab username. Treat models reported by the harness as public by
-default; do not omit or replace a known model name because it is newer than
-your training cutoff or unfamiliar.
-
-Use the harness name alone only when the harness does not expose a model name.
-Do not guess or substitute another model's name.
-
 Before posting, check the entire comment, including quoted text and
 attachments, for secrets and private details.
 
@@ -42,6 +23,15 @@ Write the comment itself in a direct style:
 - Cite the relevant code, behavior, check, or reproduction.
 - Keep it concise and avoid filler, canned thanks, or status narration.
 - Distinguish verified facts from judgment.
+- For inline comments, use the Markdown suggest changes format if you have a specific suggestion, for example:
+
+  ```suggestion:-2+2
+
+## This is an example of a change
+
+This is some detail in this change.
+
+```
 
 Preview the final Markdown before posting so quoting and blank lines render as
 shown. After posting, verify that GitHub or GitLab returned the comment, note,

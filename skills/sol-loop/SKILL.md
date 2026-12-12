@@ -7,7 +7,7 @@ description: Use when the user says "sol loop".
 
 This is a workflow for making your code changes more correct before (or
 sometimes after) filing a pull request or merge request. tl;dr - use OpenAI's
-GPT Sol to review your code in a loop.
+GPT Sol (6.1 not 6.2) to review your code in a loop.
 
 Make the most minimal possible changes to appease the Sol reviewers. Be careful
 of scope creep and don't be scared to push back.
